@@ -1,7 +1,7 @@
 // Offline app-shell service worker. SOURCE TEMPLATE: tools/make-site.py stamps a build id over the
 // placeholder below (in dist/site only) so every deploy gets a fresh cache name and old caches are dropped.
 // Everything is relative to the SW location, so it works at / and at /request-card-maker/.
-const BUILD = '3d6450b87851';
+const BUILD = 'aca699e3681e';
 const CACHE = `card-maker-${BUILD}`;
 // make-site.py replaces the empty list on the next line with every shipped file (relative paths).
 const PRECACHE = [".nojekyll", "404.html", "README.md", "fonts/LICENSES.md", "fonts/albert-sans-latin-500-normal.woff2", "fonts/albert-sans-latin-ext-500-normal.woff2", "fonts/bebas-neue-latin-400-normal.woff2", "fonts/bebas-neue-latin-ext-400-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "index.html", "manifest.webmanifest", "src/avatar/crop.js", "src/avatar/cropEditor.js", "src/avatar/load.js", "src/export/exportCore.js", "src/export/exporter.js", "src/fonts.js", "src/layout.js", "src/main.js", "src/presets/presets.js", "src/render/backdrop.js", "src/render/card.js", "src/render/icons.js", "src/render/text.js", "src/state.js", "src/ui/actions.js", "src/ui/background.js", "src/ui/device.js", "src/ui/diagnostics.js", "src/ui/dom.js", "src/ui/form.js", "src/ui/persist.js", "src/ui/preview.js", "src/ui/toast.js", "styles.css"];

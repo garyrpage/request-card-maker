@@ -79,8 +79,8 @@ export function charOffsets(text, spacing, measure) {
 }
 
 /**
- * Fit a name-bearing title (PLAN 5.2). `parts` = {before, name, after}, e.g. before 'TOUCH ', name
- * 'LUCIA', after "'S FETS" (already upper-cased; see titleParts in presets.js).
+ * Fit a name-bearing title (PLAN 5.2). `parts` = {before, name, after}, e.g. before 'FOR ', name
+ * 'LUCIA', after "'S DESK" (already upper-cased; see titleParts in presets.js).
  * (1) shrink the whole string to fit, floor minSize; (2) if still too wide at minSize, ellipsis-truncate
  * the NAME only (keeps at least one name char). before/after are never altered.
  * @param {{ before: string, name: string, after: string }} parts
