@@ -1,6 +1,5 @@
 // @ts-check
 // Presets and token expansion. Pure module, no DOM. Tokens: {name} and {name's} (possessive).
-// FETS is the house spelling (confirmed 2026-11-26): never "fix" it.
 
 export const TITLE_CAP = 20;
 export const BODY_CAP = 90;
@@ -16,11 +15,8 @@ export const PRESETS = [
   { id: 'pick-up-takeaway', title: 'PICK UP TAKEAWAY', body: "Collect the order and get it home while it's still hot." },
   { id: 'airport-run', title: 'AIRPORT RUN', body: "Pick up {name's} mother at the airport and carry every single bag." },
   { id: 'fold-the-laundry', title: 'FOLD THE LAUNDRY', body: 'Fold the clean laundry that has lived on the chair for a week.' },
-  { id: 'feed-the-boys', title: 'FEED THE BOYS', body: 'Top up the seed and water before the lovebirds file a formal complaint.' },
   { id: 'cook-dinner', title: 'COOK DINNER', body: 'Make dinner from scratch. Toast does not count.' },
   { id: 'coffee-run', title: 'COFFEE RUN', body: "Get {name's} usual coffee and bring it home without spilling it." },
-  { id: 'touch-fets', title: "TOUCH {name's} FETS", body: 'Foot rub duty. No questions, no commentary, no stopping early.' },
-  { id: 'find-glasses', title: "FIND {name's} GLASSES", body: "They are on {name's} head. Check there first." },
 ];
 
 /**
