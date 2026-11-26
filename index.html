@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucia Will Appreciate This - card maker</title>
+  <meta name="description" content="Make a 'will appreciate this' request card with your own name and photo. Runs entirely on this computer.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b3175a' d='M16 28C6 20 3 15 3 10.5 3 6.9 5.8 4 9.3 4c2.7 0 5 1.6 6.7 4 1.7-2.4 4-4 6.7-4C26.2 4 29 6.9 29 10.5 29 15 26 20 16 28z'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b0d2a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>#skeleton span{display:none}#skeleton::after{content:"This app needs JavaScript."}</style></noscript>
+</head>
+<body>
+<div id="bg" class="bg-layer" aria-hidden="true"></div>
+<a class="skip-link" href="#f-name">Skip to the form</a>
+
+<header class="site-header">
+  <h1 class="wordmark">
+    <span class="wordmark-main">Lucia Will Appreciate This</span>
+    <svg class="pulse-heart" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 28C6 20 3 15 3 10.5 3 6.9 5.8 4 9.3 4c2.7 0 5 1.6 6.7 4 1.7-2.4 4-4 6.7-4C26.2 4 29 6.9 29 10.5 29 15 26 20 16 28z"/></svg>
+    <span class="wordmark-tag">- card maker</span>
+  </h1>
+  <p class="tagline">Brownie points, delivered as a PNG.</p>
+</header>
+
+<div class="banners">
+  <div id="banner-host" class="banner warn hidden" role="status">Open this at <b>http://localhost:4173</b> so Copy works.</div>
+  <div id="banner-error" class="banner error hidden" role="alert"></div>
+</div>
+
+<div class="layout">
+
+  <div class="preview-col">
+    <div class="frame-wrap">
+      <div id="frame" class="frame">
+        <div id="skeleton" class="skeleton" aria-hidden="true"><span>Loading fonts...</span></div>
+        <canvas id="card" class="card-canvas hidden" width="1700" height="680" role="img" aria-label="Request card preview"></canvas>
+        <img id="final-img" class="card-img hidden" alt="">
+      </div>
+      <p class="view-row"><span id="view-label" class="view-label" data-mode="draft">Live draft</span></p>
+    </div>
+
+    <div class="actions-block">
+      <h2 class="section-title visually-hidden">Export</h2>
+      <div class="actions">
+        <button type="button" id="btn-make" class="btn btn-primary" aria-disabled="true">Make my card</button>
+        <button type="button" id="btn-save" class="btn btn-secondary" aria-disabled="true">Save PNG</button>
+        <button type="button" id="btn-copy" class="btn btn-secondary" aria-disabled="true">Copy</button>
+        <button type="button" id="btn-share" class="btn btn-secondary hidden" aria-disabled="true">Share</button>
+      </div>
+      <p id="export-hint" class="hint export-hint"></p>
+      <p id="share-hint" class="hint hidden">Sharing from a desktop browser: Save or Copy, then paste into Slack or Teams.</p>
+    </div>
+  </div>
+
+  <form class="form-col" id="card-form" autocomplete="off" onsubmit="return false">
+
+    <section class="panel" aria-labelledby="h-who">
+      <h2 id="h-who" class="section-title"><span class="step">1</span> Who</h2>
+      <div class="field">
+        <label for="f-name">Name on the card</label>
+        <input id="f-name" type="text" maxlength="20" placeholder="Lucia" spellcheck="false" autocomplete="off" autocapitalize="words" autocorrect="off" enterkeyhint="next" aria-describedby="name-hint">
+        <p id="name-hint" class="hint"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-face">
+      <h2 id="h-face" class="section-title"><span class="step">2</span> Face</h2>
+      <div id="avatar-drop" class="avatar-drop">
+        <canvas id="avatar-canvas" class="avatar-canvas" width="320" height="320"></canvas>
+        <div class="avatar-side">
+          <p class="avatar-lead"><span class="desktop-only">Drop a photo here, paste one, or pick a file.</span><span class="touch-only">Take a selfie or pick a photo from your phone.</span></p>
+          <div class="avatar-buttons">
+            <button type="button" id="btn-selfie" class="btn btn-secondary touch-only" title="Opens your front camera">Take a selfie</button>
+            <button type="button" id="btn-upload" class="btn btn-secondary">Upload photo</button>
+            <button type="button" id="btn-remove" class="btn btn-ghost" disabled>Remove photo</button>
+          </div>
+          <input id="file-input" type="file" accept="image/*" class="visually-hidden" tabindex="-1" aria-hidden="true">
+          <input id="selfie-input" type="file" accept="image/*" capture="user" class="visually-hidden" tabindex="-1" aria-hidden="true">
+          <div class="field zoom-field">
+            <label for="zoom">Zoom</label>
+            <input id="zoom" type="range" min="0" max="100" step="0.5" value="0" disabled>
+          </div>
+          <p class="hint"><span class="desktop-only">Drag the photo to move it. With the photo focused, arrow keys move it and + / - zoom.</span><span class="touch-only">Drag the photo to move it, pinch or use the slider to zoom.</span></p>
+        </div>
+      </div>
+      <p id="avatar-error" class="field-error" role="status" aria-live="polite"></p>
+      <p class="hint privacy">Your photo stays on this <span class="desktop-only">computer</span><span class="touch-only">phone</span>. Nothing is uploaded.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-what">
+      <h2 id="h-what" class="section-title"><span class="step">3</span> What</h2>
+      <div class="field">
+        <span id="chips-label" class="label">Pick a request (you can edit it afterwards)</span>
+        <div id="preset-chips" class="chips" role="radiogroup" aria-labelledby="chips-label"></div>
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="f-title">Title</label>
+          <span id="title-count" class="counter" aria-live="off"></span>
+        </div>
+        <input id="f-title" type="text" placeholder="DO THE DISHES" spellcheck="false" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="next" aria-describedby="title-count">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="f-body">Body</label>
+          <span id="body-count" class="counter" aria-live="off"></span>
+        </div>
+        <textarea id="f-body" rows="3" maxlength="90" placeholder="Say what needs doing." autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-describedby="body-count"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-look">
+      <h2 id="h-look" class="section-title"><span class="step">4</span> Look</h2>
+      <div class="field">
+        <span id="tpl-label" class="label">Backdrop</span>
+        <div id="template-picker" class="templates" role="radiogroup" aria-labelledby="tpl-label"></div>
+      </div>
+      <fieldset class="field options">
+        <legend class="label">Show on the card</legend>
+        <label class="check"><input id="opt-title" type="checkbox" checked> Show title</label>
+        <label class="check"><input id="opt-body" type="checkbox" checked> Show body</label>
+      </fieldset>
+    </section>
+
+  </form>
+</div>
+
+<footer class="site-footer">
+  <p>Your photo stays on this <span class="desktop-only">computer</span><span class="touch-only">phone</span>. Nothing is uploaded.</p>
+  <p><button type="button" id="btn-reset" class="link-btn" title="Forget the saved name and request, and start again from the demo card">Reset</button></p>
+  <details class="diagnostics">
+    <summary>Diagnostics</summary>
+    <pre id="diag">loading...</pre>
+  </details>
+</footer>
+
+<div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
